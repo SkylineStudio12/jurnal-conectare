@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://iclkpjfryfslkquhlebm.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Conectare la jurnal</title>
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}[hidden]{display:none!important}
+body{font:17px/1.5 system-ui,sans-serif;margin:0;padding:max(24px,8vh) 20px;max-width:440px;margin-inline:auto}
+h1{font-size:24px;line-height:1.25;margin:0 0 20px}label{display:block;margin:0 0 16px}
+input{display:block;width:100%;font:inherit;padding:12px;margin-top:4px;border:1px solid #888;border-radius:8px}
+button{font:inherit;min-height:48px;padding:0 20px;border-radius:8px;border:1px solid #888;background:transparent;color:inherit;cursor:pointer}
+button.main{background:#1f6b45;border-color:#1f6b45;color:#fff;font-weight:600}button:disabled{opacity:.6}
+.row{display:flex;gap:12px;margin:24px 0}.row button{flex:1}#logout{border:0;padding:0;text-decoration:underline}
+#login-error{min-height:1.5em;margin:0 0 8px;color:light-dark(#b00020,#ff8a8a)}strong{overflow-wrap:anywhere}
+</style></head><body>
+<p id="wait">Se încarcă…</p>
+<form id="login" hidden><h1>Intră în jurnalul tău</h1>
+<label>Email<input id="email" type="email" autocomplete="username" required></label>
+<label>Parolă<input id="password" type="password" autocomplete="current-password" required></label>
+<p id="login-error" role="alert"></p><button id="submit" class="main">Intră în cont</button></form>
+<section id="consent" hidden><h1><span id="client"></span> cere acces la jurnalul tău</h1>
+<p>Va putea citi mesele, alimentele, rețetele, greutatea și măsurătorile tale.</p>
+<p>Răspunsul se trimite la <strong id="target"></strong>. Permite doar dacă tu ai pornit conectarea.</p>
+<div class="row"><button id="deny">Refuză</button><button id="allow" class="main">Permite</button></div>
+<p>Cont: <strong id="account"></strong><br><button id="logout">Schimbă contul</button></p></section>
+<p id="message" role="status" hidden></p>
+<script type="module" src="main.js"></script></body></html>
