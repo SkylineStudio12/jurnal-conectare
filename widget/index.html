@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://iclkpjfryfslkquhlebm.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Food journal widget</title>
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}[hidden]{display:none!important}
+body{font:17px/1.5 system-ui,sans-serif;margin:0;padding:max(24px,8vh) 20px;max-width:440px;margin-inline:auto}
+h1{font-size:24px;line-height:1.25;margin:0 0 20px}label{display:block;margin:0 0 16px}
+input{display:block;width:100%;font:inherit;padding:12px;margin-top:4px;border:1px solid #888;border-radius:8px}
+button{font:inherit;min-height:48px;padding:0 20px;border-radius:8px;border:1px solid #888;background:transparent;color:inherit;cursor:pointer}
+button.main{background:#1f6b45;border-color:#1f6b45;color:#fff;font-weight:600}button:disabled{opacity:.6}
+.row{display:flex;gap:12px;margin:24px 0}.row button{flex:1}#logout{border:0;padding:0;text-decoration:underline}
+#login-error{min-height:1.5em;margin:0 0 8px;color:light-dark(#b00020,#ff8a8a)}strong{overflow-wrap:anywhere}
+h2{font-size:20px;line-height:1.3;margin:40px 0 8px}select{display:block;width:100%;font:inherit;padding:12px;margin-top:4px;border:1px solid #888;border-radius:8px;background:transparent;color:inherit}
+small{display:block;font-size:15px;color:light-dark(#555,#aaa)}ul{list-style:none;padding:0}li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #8886}
+details{margin:0 0 16px}summary{min-height:44px;padding:8px 0;cursor:pointer}[role=status]{min-height:1.5em}textarea{display:block;width:100%;margin-top:4px;padding:12px;border:1px solid #888;border-radius:8px;font:15px/1.4 ui-monospace,monospace}#token{font-family:ui-monospace,monospace;font-size:15px}
+</style></head><body>
+<p id="wait">Loading…</p>
+<form id="login" hidden><h1>Sign in to your food journal</h1>
+<label>Email<input id="email" type="email" autocomplete="username" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+<p id="login-error" role="alert"></p><button id="submit" class="main">Sign in</button></form>
+<main id="page" hidden><h1>Food journal widget</h1>
+<p>Account: <strong id="account"></strong><br><button id="logout" type="button">Switch account</button></p>
+<h2>1. Profile</h2><p>Only used to estimate the calories you burn.</p>
+<form id="profile">
+<label>Sex, for the formula<select id="sex" required><option value="">Choose</option><option value="f">Female</option><option value="m">Male</option></select></label>
+<label>Date of birth<input id="birth_date" type="date" required></label>
+<label>Height, cm<input id="height_cm" type="number" inputmode="decimal" min="100" max="250" step="any" required></label>
+<label>Weight, kg<input id="weight_kg" type="number" inputmode="decimal" min="30" max="300" step="any" required><small id="weight-note"></small></label>
+<details><summary>Formula settings</summary>
+<label>Sedentary factor<input id="sedentary_factor" type="number" inputmode="decimal" min="1" max="2" step="any" value="1.2" required><small>Your basal metabolism is multiplied by this for a day without walks.</small></label>
+<label>Baseline walking, km<input id="baseline_km" type="number" inputmode="decimal" min="0" max="20" step="any" value="2" required><small>Already covered by the sedentary factor.</small></label>
+<label>Margin, %<input id="margin_pct" type="number" inputmode="decimal" min="5" max="50" step="any" value="15" required><small>How far the real value may be from the estimate, either way.</small></label></details>
+<button class="main">Save profile</button><p id="profile-status" role="status"></p></form>
+<h2>2. Token</h2><p>It can only read your daily totals and weekly average. It cannot change your journal.</p>
+<form id="new-token"><label>Name<input id="label" maxlength="60" value="iPhone" required></label><button class="main">Create token</button></form>
+<div id="created" hidden><label>New token<input id="token" readonly autocomplete="off" spellcheck="false"><small>Shown only once. Copy it before you close this page.</small></label>
+<div class="row"><button id="copy-token" type="button" class="main">Copy token</button><button id="hide-token" type="button">Hide</button></div></div>
+<p id="token-status" role="status"></p>
+<p id="no-tokens">No active tokens.</p><ul id="tokens"></ul>
+<h2>3. Script</h2><p>Create a new script in Scriptable, paste the code and run it. On the first run it asks for your token and stores it in the Keychain.</p>
+<button id="copy-script" type="button" class="main">Copy script</button><p id="script-status" role="status"></p>
+<label id="script-box" hidden>Script code<textarea id="script" rows="8" readonly spellcheck="false"></textarea></label></main>
+<p id="message" role="status" hidden></p>
+<script type="module" src="widget.js"></script></body></html>
