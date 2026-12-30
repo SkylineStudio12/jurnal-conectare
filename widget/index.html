@@ -34,7 +34,7 @@ details{margin:0 0 16px}summary{min-height:44px;padding:8px 0;cursor:pointer}[ro
 <label>Baseline walking, km<input id="baseline_km" type="number" inputmode="decimal" min="0" max="20" step="any" value="2" required><small>Already covered by the sedentary factor.</small></label>
 <label>Margin, %<input id="margin_pct" type="number" inputmode="decimal" min="5" max="50" step="any" value="15" required><small>How far the real value may be from the estimate, either way.</small></label></details>
 <button class="main">Save profile</button><p id="profile-status" role="status"></p></form>
-<h2>2. Token</h2><p>It can only read your daily totals and weekly average. It cannot change your journal.</p>
+<h2>2. Token</h2><p>It reads your daily totals and weekly average, and saves the steps and distance your phone sends. It cannot change your meals.</p>
 <form id="new-token"><label>Name<input id="label" maxlength="60" value="iPhone" required></label><button class="main">Create token</button></form>
 <div id="created" hidden><label>New token<input id="token" readonly autocomplete="off" spellcheck="false"><small>Shown only once. Copy it before you close this page.</small></label>
 <div class="row"><button id="copy-token" type="button" class="main">Copy token</button><button id="hide-token" type="button">Hide</button></div></div>
