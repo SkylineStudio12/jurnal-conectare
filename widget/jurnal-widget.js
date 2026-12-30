@@ -123,11 +123,12 @@ function build(res, family) {
   return w;
 }
 
-const fromShortcut = args.shortcutParameter != null;
-if (fromShortcut) saveActivity(args.shortcutParameter);
-else if (config.runsInApp && !Keychain.contains(KEY)) await askToken();
-const res = await getData();
-const widget = build(res, config.widgetFamily || "small");
-if (config.runsInApp && !fromShortcut) await widget.presentSmall(); // previzualizare in aplicatie
-Script.setWidget(widget);
+if (args.shortcutParameter != null) {
+  saveActivity(args.shortcutParameter); // din Shortcuts doar salveaza, fara nimic pe ecran; widgetul citeste la urmatoarea actualizare
+} else {
+  if (config.runsInApp && !Keychain.contains(KEY)) await askToken();
+  const widget = build(await getData(), config.widgetFamily || "small");
+  if (config.runsInApp) await widget.presentSmall(); // previzualizare in aplicatie
+  Script.setWidget(widget);
+}
 Script.complete();
