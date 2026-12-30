@@ -20,9 +20,9 @@ main{position:relative;padding:calc(14px + var(--top)) 16px calc(124px + var(--e
 .date{height:44px;padding:0 18px;border-radius:22px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;white-space:nowrap}.date svg{width:18px;height:18px}
 .ctr{text-align:center;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:17px;font-weight:500;padding-top:6px}
 .big{font-size:96px;line-height:1;font-weight:300;letter-spacing:-.05em;white-space:nowrap}.big.xl{font-size:min(112px,28vw)}.big.mid{font-size:64px;width:170px;text-align:center;border-radius:20px}.unset{font-size:34px;font-weight:300;padding:28px 0}
-.week{position:relative;display:flex;gap:4px;color:var(--ink)}.week>button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--ink);position:relative}.week>button span{width:min(46px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:500;transition:color .3s}
-.week>button:not([aria-current]) span{background:var(--cell)}.week>button:disabled{opacity:1}.week>button:disabled span{background:none;box-shadow:inset 0 0 0 1px var(--cellb)}.week>button[aria-current] span{color:var(--on-ink)}
-.week .blob{bottom:0;left:calc((100% + 4px) * var(--i) / 7);width:calc((100% - 24px) / 7);display:flex;justify-content:center}.week .blob::after{content:"";width:min(46px,100%);aspect-ratio:1;border-radius:50%;background:var(--ink)}
+
+
+
 .goo{position:absolute;inset:0;pointer-events:none;filter:url(#goo)}.blob{position:absolute}
 .lead{transition:left .18s cubic-bezier(.3,.8,.3,1)}.lag{transition:left .32s cubic-bezier(.3,1.1,.4,1)}
 .stats{display:flex;gap:6px}.stats>*{flex:1;min-width:0;height:48px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair);display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#E8E8DE;white-space:nowrap}.stats b{font-size:15px;color:#fff}
@@ -81,3 +81,10 @@ button.mac{width:100%;text-align:left}button.set{width:100%;text-align:left;padd
 .macros.three{flex-direction:row;gap:16px}.three>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:17px;white-space:nowrap}.three span{color:#D2D2CC}.of b{color:#fff;font-size:15px}
 .three .ticks i{border-radius:5px}.whole{gap:2px}
 .line .kc.sum{padding-right:16px;text-align:right;line-height:20px}.line:has(>.kc:last-child){position:relative}.line:has(>.kc:last-child)>button.body::after{content:"";position:absolute;inset:0;border-radius:31px}.kc.sum small{display:block;font-size:12px;line-height:14px;letter-spacing:0}
+.ctr .hot>span:last-child{opacity:.72}.ctr .hot{display:flex;align-items:center;justify-content:center;gap:6px}.flame{position:relative;width:20px;height:22px;z-index:1}.flame svg{width:22px;height:22px;stroke:none;overflow:visible;transform-origin:50% 92%}.flame path{transform-origin:50% 92%;transform-box:view-box;animation:flick 1.1s ease-in-out infinite alternate}.f0{fill:#FF7A1A}.f1{fill:#FFC21F;animation-duration:.8s!important}.f2{fill:#FFF6C9;animation-duration:.6s!important}
+.flame i{position:absolute;left:9px;bottom:6px;width:7px;height:7px;border-radius:50%;background:#FF9A3D;opacity:0}.flame i:nth-of-type(3n){background:#FFC21F}.flame i:nth-of-type(3n+1){width:4px;height:4px;background:#FF7A1A}.flame.go svg{animation:burst 1.9s cubic-bezier(.3,1.2,.4,1)}.flame.go i{animation:ember 1.2s cubic-bezier(.2,.7,.4,1) calc(.22s + var(--d))}
+@keyframes flick{from{transform:scale(1,1) skewX(-2deg)}to{transform:scale(.94,1.08) skewX(3deg)}}@keyframes burst{0%{transform:scale(0)}28%{transform:scale(3.9,4.3)}42%{transform:scale(3.6,3.8)}58%{transform:scale(3.8,4.2)}72%{transform:scale(3.5,3.8)}100%{transform:scale(1)}}@keyframes ember{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+[data-over] .ticks i{background:#FF6B5E!important}[data-over] .of b{color:#FF9186}[data-over].go{animation:nudge .7s cubic-bezier(.3,.1,.4,1)}[data-over].go .ticks{animation:heat .9s ease-out}
+@keyframes nudge{15%{transform:translateX(-5px)}32%{transform:translateX(5px)}50%{transform:translateX(-3px)}68%{transform:translateX(3px)}85%{transform:translateX(-1px)}}@keyframes heat{25%{box-shadow:0 0 0 4px rgba(255,107,94,.45);transform:scaleY(1.5)}}
+@media(prefers-reduced-motion:reduce){.flame *,.flame path,[data-over],[data-over] .ticks{animation:none!important}}
+.ctr.main{padding:22px 0 26px}
