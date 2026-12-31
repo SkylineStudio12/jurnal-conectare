@@ -1,6 +1,7 @@
 // Jurnal: widget Scriptable. Nu contine tokenul: se cere la prima rulare si ramane in Keychain.
 // Burned = doar activitatea, de la 0. Left = repaus (din profil) + Burned - Consumed, calculat de server.
-// Pasii vin din Shortcuts: actiunea "Run Script" cu parametru Dictionary { steps, distance_km }.
+// Pasii vin din Shortcuts: actiunea "Run Script" cu parametru Dictionary { days } sau { steps, distance_km }.
+// days: cate un rand pe zi, "2026-12-30 9.67 km"; se pastreaza ultimele 7 zile, deci o zi ratata se completeaza la urmatoarea rulare.
 const URL_API = "https://iclkpjfryfslkquhlebm.supabase.co/functions/v1/mcp/widget/today";
 const KEY = "jurnal_widget_token";
 const fm = FileManager.local();
@@ -23,18 +24,34 @@ function toNumber(v, integer) {
   return isFinite(n) ? n : null;
 }
 
+// Randuri "data distanta" -> { zi: km }. Mai multe randuri pe aceeasi zi se aduna. Ziua a 8-a in urma e doar partiala in Health, deci cade.
+function readDays(v) {
+  const days = {}, min = dayKey(new Date(Date.now() - 6 * 86400000));
+  for (const line of (Array.isArray(v) ? v : [v]).join("\n").split("\n")) {
+    const m = line.match(/^\s*(\d{4})(-\d\d-\d\d)(?:T\S*)?(.*)$/);
+    if (!m) continue;
+    const day = (m[1] > "2400" ? m[1] - 543 : m[1]) + m[2]; // calendarul thailandez
+    let km = toNumber(m[3], false);
+    if (/\d\s*m\s*$/.test(m[3])) km = km / 1000;
+    if (km && day >= min && day <= today) days[day] = (days[day] || 0) + km;
+  }
+  return days;
+}
+
 function saveActivity(input) {
   let p = input;
   if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { return false; } }
   if (!p || typeof p !== "object") return false;
+  const days = p.days == null ? {} : readDays(p.days);
+  for (const k of Object.keys(days)) store.activity[k] = Object.assign({}, store.activity[k], { distance_km: Math.round(days[k] * 100) / 100 });
   const steps = toNumber(p.steps, true);
   let km = toNumber(p.distance_km, false);
   if (km > 200) km = km / 1000; // Shortcuts a trimis metri
-  if (!steps && !km) return false; // 0 inseamna de obicei ca Health nu a dat acces
+  if (!steps && !km && !Object.keys(days).length) return false; // 0 inseamna de obicei ca Health nu a dat acces
   const day = {};
   if (steps) day.steps = Math.round(steps);
   if (km) day.distance_km = Math.round(km * 100) / 100;
-  store.activity[today] = day;
+  if (steps || km) store.activity[today] = day;
   const min = dayKey(new Date(Date.now() - 8 * 86400000));
   for (const k of Object.keys(store.activity)) if (k < min) delete store.activity[k];
   save();
