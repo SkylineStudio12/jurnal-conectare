@@ -101,3 +101,6 @@ html{scrollbar-width:none}::-webkit-scrollbar{display:none}
 @media(max-height:700px){.ring{--d:148px;gap:14px;padding:18px 20px 16px}.airy>main{gap:16px}}
 .disc .full{stroke-linecap:round}.airy+.foot{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 0%,transparent),var(--bg) 45%)}
 .top>.seg{flex:1}
+.graph{position:relative;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.graph::before{content:"";position:absolute;inset:-8px -20px}.graph *{touch-action:pan-y}.mark,.tip{position:absolute;pointer-events:none;visibility:hidden}.graph.on>.mark,.graph.on>.tip{visibility:visible}
+.mark{top:0;height:120px;width:1px;background:rgba(255,255,255,.28)}.mark i{position:absolute;left:-5.5px;top:calc(var(--py) - 6px);width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #25BA3A}
+.tip{transform:translate(-50%,-100%);z-index:2;display:flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:16px;background:#fff;color:#111;font-size:14px;white-space:nowrap;box-shadow:0 6px 22px rgba(0,0,0,.4)}.tip b{font-size:16px;font-weight:600}
