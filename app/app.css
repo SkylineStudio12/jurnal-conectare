@@ -8,7 +8,7 @@ html{background:var(--bg);-webkit-text-size-adjust:100%;overscroll-behavior-y:no
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;touch-action:pan-x pan-y;transition:scale .3s cubic-bezier(.34,1.6,.5,1)}button:active,.nav a:active span{scale:.93;transition-duration:.08s}button:disabled{opacity:.3;cursor:default;scale:1}
 a{color:inherit;text-decoration:none}h1,h2,p{margin:0}h1,h2{font-size:18px;font-weight:500}b{font-weight:500}small{font-size:13px;color:var(--dim)}input{outline:none;min-width:0;background:none;border:0}input::placeholder{color:#B4B4AE;opacity:1}
 button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}.i-more{stroke-width:3.4}.heart.on svg{fill:currentColor}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}.heart.on svg{fill:currentColor}
 #app{background:var(--bg);max-width:480px;margin:auto;position:relative;min-height:100dvh;overflow-x:clip}
 .scr{position:relative;min-height:100dvh}.hero{position:absolute;inset:0 0 auto;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent);mask-image:linear-gradient(180deg,#000 74%,transparent);transform-origin:50% 0;animation:light .32s cubic-bezier(.2,.8,.3,1)}
 main{position:relative;padding:calc(14px + var(--top)) 16px calc(124px + var(--end));display:flex;flex-direction:column;gap:13px}
