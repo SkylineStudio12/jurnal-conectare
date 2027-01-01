@@ -144,7 +144,8 @@ function build(res, family) {
 }
 
 if (args.shortcutParameter != null) {
-  saveActivity(args.shortcutParameter); // din Shortcuts doar salveaza, fara nimic pe ecran; widgetul citeste la urmatoarea actualizare
+  // Din Shortcuts: salveaza si trimite imediat, fara nimic pe ecran. Daca trimiterea nu reuseste, o face widgetul la urmatoarea actualizare
+  if (saveActivity(args.shortcutParameter)) { try { await getData(); } catch (e) { console.error(String(e)); } }
 } else {
   if (config.runsInApp && !Keychain.contains(KEY)) await askToken();
   const widget = build(await getData(), config.widgetFamily || "small");
